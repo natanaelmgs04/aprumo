@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Gerar miniaturas</title><body style="margin:0;background:#ddd"><canvas id="c" style="width:360px;height:404px"></canvas><pre id="r"></pre>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+// ferramenta de oficina: fotografa cada peca com o mesmo tecido do app (rode com GERAR=1)
+import * as THREE from 'three'; import { criarCena } from './js/cena.js'; import { montarPeca } from './js/vestir.js'; import { acessorio, acertaHora } from './js/solidos.js';
+const cv = document.querySelector('#c'), { scene, camera, renderer } = criarCena(cv, { alpha: true }), cat = await (await fetch('catalogo.json')).json(); renderer.setClearColor(0, 0); camera.fov = 12;
+const L = []; for (const t of cat.ternos) { L.push(['terno-' + t.id, [['paleto', t], ['calca', t], ...(t.colete ? [['colete', t]] : [])]], ['paleto-' + t.id, [['paleto', t]]], ['calca-' + t.id, [['calca', t]]]); if (t.colete) L.push(['colete-' + t.id, [['colete', t]]]); } for (const t of cat.camisas) L.push(['camisa-' + t.id, [['camisa', t]]]); for (const t of cat.sapatos) L.push(['sapato-' + t.id, [['sapato', t]]]);
+for (const t of cat.acessorios) L.push(['acessorio-' + t.id, t]);
+let n = 0; for (const [nome, ps] of L) {
+  const g = new THREE.Group(); if (!Array.isArray(ps)) { const o = await acessorio(ps.tipo); if (ps.tipo === 'relogio') { acertaHora(o, new Date(2026, 0, 1, 10, 9)); o.rotation.x = .95; g.add(o); } else for (const [x, y, z] of [[-.011, 0, 0], [.012, .004, -.012]]) { const q = o.clone(true); q.position.set(x, y, z); q.rotation.set(1.15, 0, -.5); g.add(q); } } else for (const [k, t] of ps) { const o = await montarPeca(k, t); o.userData.u.uAO.value.set(ps.length > 1 || k === 'paleto' ? 1 : 0, ps.length > 1 || k === 'paleto' ? 0 : 1, 0); o.userData.u.uOculto.value.set(0, ps.length > 1 && k !== 'paleto' ? 1 : 0); g.add(o); }
+  g.rotation.y = nome.startsWith('sapato') ? .75 : .30; scene.add(g); g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), el = nome.startsWith('sapato') ? .42 : .03;
+  renderer.setPixelRatio(1); renderer.setSize(360, 404, false); camera.aspect = 360 / 404; camera.updateProjectionMatrix(); const alto = nome.startsWith('sapato') ? s.y * .9 + s.z * .42 : s.y, d = Math.max(alto, s.x / camera.aspect) * 1.06 / 2 / Math.tan(camera.fov * Math.PI / 360) + s.z / 2; camera.position.set(c.x, c.y + Math.sin(el) * d, c.z + Math.cos(el) * d); camera.lookAt(c); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera);
+  const bl = await new Promise(r => { cv.toBlob(r, 'image/webp', .9); }); const r = await fetch('/api/miniatura/' + nome, { method: 'PUT', headers: { 'content-type': 'image/webp' }, body: bl }); if (r.ok) n++; scene.remove(g); document.querySelector('#r').textContent = `${n} de ${L.length}`;
+}
+document.title = `pronto ${n}/${L.length}`; document.querySelector('#r').textContent += ' pronto';
+</script>

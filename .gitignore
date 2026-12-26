@@ -1,0 +1,9 @@
+node_modules/
+dados/
+dist/
+docs/
+.env
+.claude/
+.blender/
+__pycache__/
+tools/filme/*.npy

@@ -1,0 +1,1 @@
+{"name":"aprumo","version":"1.0.0","description":"Armário digital em 3D para roupas formais","private":true,"type":"module","scripts":{"start":"node --env-file-if-exists=.env server.js","celular":"node --env-file-if-exists=.env server.js --rede","test":"node --test","publicar":"node tools/publicar.js"},"dependencies":{"express":"^5.3.0","three":"^0.188.0"}}
