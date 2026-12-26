@@ -1,0 +1,23 @@
+{"ternos":[
+{"id":"s1","tipo":"Costume","nome":"Azul-marinho","cor":"#1c2741","tecido":"Poliéster","estampa":"liso","botao":"#15110e","tom":"escuro","formalidade":4.4},
+{"id":"s2","tipo":"Costume","nome":"Azul príncipe de gales","cor":"#34528a","acento":"#a9bfe4","tecido":"Polilã","estampa":"gales","botao":"#1c1a1f","tom":"medio","formalidade":3.6},
+{"id":"s3","tipo":"Terno","nome":"Preto","cor":"#141416","tecido":"Poliviscose","estampa":"liso","botao":"#0b0b0c","tom":"preto","formalidade":4.8,"colete":true},
+{"id":"s4","tipo":"Costume","nome":"Cinza-claro","cor":"#a2a5aa","tecido":"Poliviscose","estampa":"liso","botao":"#3b3a3a","tom":"claro","formalidade":3.9},
+{"id":"s5","tipo":"Costume","nome":"Bege-claro","cor":"#cdbc9c","tecido":"Poliviscose","estampa":"liso","botao":"#5b4532","tom":"claro","formalidade":3.3}],
+"camisas":[
+{"id":"c1","nome":"Branca, punho duplo","cor":"#f2f1ec","tecido":"Algodão","estampa":"liso","gola":"tradicional","punho":"duplo"},
+{"id":"c2","nome":"Branca, punho simples","cor":"#f0efea","tecido":"Algodão","estampa":"liso","gola":"tradicional","punho":"simples"},
+{"id":"c3","nome":"Azul-clara","cor":"#bcd1e8","tecido":"Algodão","estampa":"liso","gola":"italiana","punho":"simples"},
+{"id":"c4","nome":"Azul","cor":"#5d84c2","tecido":"Algodão e poliéster","estampa":"liso","gola":"tradicional","punho":"simples"},
+{"id":"c5","nome":"Listrada branco e azul","cor":"#f4f5f7","acento":"#5a80c1","tecido":"Algodão e poliéster","estampa":"listra","gola":"tradicional","punho":"simples"},
+{"id":"c6","nome":"Rosa","cor":"#e8bcc4","tecido":"Algodão e poliéster","estampa":"liso","gola":"tradicional","punho":"simples"},
+{"id":"c7","nome":"Preta","cor":"#19191b","tecido":"Algodão e poliéster","estampa":"liso","gola":"tradicional","punho":"simples"},
+{"id":"c8","nome":"Listrada branco e lilás","cor":"#f5f3f7","acento":"#a891cb","tecido":"Algodão","estampa":"listra","gola":"italiana","punho":"simples"},
+{"id":"c9","nome":"Branca com linhas marinho","cor":"#f6f6f3","acento":"#23315b","tecido":"Algodão","estampa":"linhas","gola":"oxford","punho":"simples"}],
+"sapatos":[
+{"id":"p1","nome":"Loafer preto","cor":"#0e0e0f","sola":"#0a0a0a","tecido":"Couro","tom":"preto"},
+{"id":"p2","nome":"Loafer marrom","cor":"#5c321b","sola":"#2a170c","tecido":"Couro","tom":"marrom"}],
+"acessorios":[
+{"id":"r1","tipo":"relogio","nome":"Relógio de aço","cor":"#c9ccd0","tecido":"Mostrador marfim, pulseira de couro"},
+{"id":"a1","tipo":"abotoadura","nome":"Abotoaduras azul-marinho","cor":"#1d2f52","tecido":"Aço e esmalte"}],
+"inicial":{"paleto":"s1","colete":null,"camisa":"c1","calca":"s1","sapato":"p1","relogio":"r1","abotoadura":"a1"}}
