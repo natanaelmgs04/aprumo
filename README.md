@@ -24,7 +24,9 @@ npm install
 npm start
 ```
 
-Abre em http://localhost:4173. Os looks ficam em `dados/aprumo.db`, só nesse computador.
+No Windows, dá para abrir sem terminal: dois cliques em `Criar atalho na Área de Trabalho.bat` põem o ícone do Aprumo na área de trabalho. Por ele, o app abre em http://localhost:4322.
+
+Com `npm start`, abre em http://localhost:4173. Os looks ficam em `dados/aprumo.db`, só nesse computador.
 
 - `npm run celular` abre também para aparelhos na mesma rede Wi-Fi. Qualquer pessoa nessa rede consegue ver e apagar os looks.
 - `npm test` confere catálogo, regras, sugestões e looks salvos.
