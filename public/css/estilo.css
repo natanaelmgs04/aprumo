@@ -44,8 +44,16 @@ label{display:block;font-size:13px;color:var(--t2);margin-bottom:5px}input{width
 #aviso{position:fixed;left:50%;bottom:110px;translate:-50% 0;width:max-content;max-width:min(440px,88vw);text-align:center;padding:13px 20px;border-radius:18px;background:rgba(35,31,27,.92);color:#fff;transition:opacity .3s;z-index:5}
 #cabide{left:50%;translate:-50% 0;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 74px);padding:5px;align-items:center;gap:2px;opacity:0;visibility:hidden;transition:opacity .25s}#cabide button{height:46px;min-width:46px;display:grid;place-items:center}#cabide p{width:230px;text-align:center;font-weight:550;line-height:1.2}#cabide #vestir{padding:0 20px;background:var(--t);color:#fff}#cabide #vestir:disabled{opacity:.35;cursor:default}
 #bandeja,#ficha{transition:opacity .25s}
-@media(max-aspect-ratio:1/1){.cartela{left:16px;right:16px;width:auto;max-width:460px;margin:auto;bottom:max(22px,env(safe-area-inset-bottom));padding:20px 22px 22px;border-radius:30px}.cartela p{font-size:15.5px;margin-top:6px}.capa{bottom:9vh}.frase{font-size:25px}.fim{left:20px;right:20px;top:auto;width:auto;text-align:center;bottom:max(26px,env(safe-area-inset-bottom))}.fim .frase{font-size:27px}}
+/* quem fez: marinho e linha vermelha da etiqueta */
+.autoria{--marinho:#1c2a4d;--linha:#b4553f;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;color:var(--marinho)}.autoria p{width:100%;font-size:13.5px;font-weight:550;line-height:1.2}
+.autoria a{display:grid;place-items:center;height:44px;border-radius:10px;color:inherit;pointer-events:auto}.autoria-marca svg{display:block;width:172px;height:auto;fill:currentColor;overflow:visible}.autoria-marca path{transition:translate .3s}.autoria-marca .lamina-2{fill:var(--linha)}
+.autoria-marca:is(:hover,:focus-visible) .lamina-1{translate:-20px -18px}.autoria-marca:is(:hover,:focus-visible) .lamina-2{translate:20px 18px}
+.autoria-insta{width:44px;transition:color .2s}.autoria-insta:hover{color:var(--linha)}.autoria-insta svg{width:23px;fill:none;stroke:currentColor;stroke-width:2.1}.autoria-insta .cheio{fill:currentColor;stroke:none;margin:0}
+.credito{left:max(32px,10vw);bottom:max(26px,env(safe-area-inset-bottom))}.credito .autoria-marca svg{width:208px}.credito .autoria p{font-size:15px}
+#rodape{position:fixed;right:24px;bottom:max(16px,env(safe-area-inset-bottom));width:222px}.creditoFicha{display:none}
+@media(max-aspect-ratio:1/1){.cartela{left:16px;right:16px;width:auto;max-width:460px;margin:auto;bottom:max(22px,env(safe-area-inset-bottom));padding:20px 22px 22px;border-radius:30px}.cartela p{font-size:15.5px;margin-top:6px}.capa{bottom:9vh}.frase{font-size:25px}.fim{left:20px;right:20px;top:auto;width:auto;text-align:center;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 92px)}.fim .frase{font-size:27px}.credito{left:20px;right:20px;bottom:max(18px,env(safe-area-inset-bottom))}.credito .autoria{justify-content:center;text-align:center}}
 @media(max-width:1020px){
+ #rodape{display:none}.creditoFicha{display:block;margin-top:16px;padding-top:14px;border-top:1px solid rgba(60,45,30,.12)}.creditoFicha .autoria{justify-content:center;text-align:center}
  header{left:18px;top:max(14px,env(safe-area-inset-top));font-size:20px}
  #vistas{top:max(56px,calc(env(safe-area-inset-top) + 44px))}#vistas button{height:38px;padding:0 clamp(7px,2vw,13px);font-size:13.5px}#cabide{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 68px);width:min(420px,calc(100% - 20px))}#cabide p{flex:1;width:auto;font-size:14px}#cabide #vestir{padding:0 15px}
  #abreFicha{display:block;right:14px;top:max(8px,env(safe-area-inset-top));height:42px;padding:0 17px}
@@ -55,6 +63,8 @@ label{display:block;font-size:13px;color:var(--t2);margin-bottom:5px}input{width
  #ficha{left:50%;right:auto;translate:-50% 0;width:min(420px,calc(100% - 20px));top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 72px);max-height:calc(100% - 190px);opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .25s,transform .45s cubic-bezier(.2,1.1,.3,1),visibility 0s .25s}
  body.ficha #ficha{opacity:1;visibility:visible;transform:none;transition-delay:0s}body.ficha #bandeja{opacity:0;visibility:hidden}body:has(dialog[open]) :is(#bandeja,#abas){opacity:0;visibility:hidden}#aviso{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 290px);font-size:14px}
 }
-@media(min-width:1240px){#bandeja{bottom:24px}#ficha{max-height:calc(100% - 108px)}}
+@media(min-width:1240px){#bandeja{bottom:24px}#ficha{max-height:calc(100% - 184px)}}
 body.closet #cabide{opacity:1;visibility:visible}body.closet :is(#bandeja,#ficha,#abreFicha){opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:1240px) and (max-height:799px){#ficha{max-height:calc(100% - 108px)}body:not(.closet) #rodape{display:none}.creditoFicha{display:block;margin-top:16px;padding-top:14px;border-top:1px solid rgba(60,45,30,.12)}}
+@media(max-width:1239px){#rodape{width:200px}#rodape .autoria-marca svg{width:150px}}
