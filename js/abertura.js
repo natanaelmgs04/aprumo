@@ -17,7 +17,7 @@ const CENA2 = [
   { p: .72, x: 0, y: .92, z: 0, a: 0, e: .03, h: 2.05, l: .95, g: .42, ox: .09, oy: .09 },
   { p: .86, x: 0, y: .98, z: 0, a: 0, e: .03, h: 1.75, l: .85, g: -.25, ox: .09, oy: .09 },
   { p: .925, x: .085, y: .89, z: 0, a: 0, e: .08, h: .34, l: .24, g: -1.12, ox: .07, oy: .08 },
-  { p: 1, x: 0, y: .88, z: 0, a: 0, e: .03, h: 2.0, l: 1.16, g: .34, ox: .10, oy: .11 }];
+  { p: 1, x: 0, y: .88, z: 0, a: 0, e: .03, h: 2.0, l: 1.28, g: .34, ox: .10, oy: .14 }];
 // curva que passa por todas as paradas sem passar do ponto
 function curva(K, n, p, f = x => x) {
   const N = K.length; if (p <= K[0].p) return f(K[0][n]); if (p >= K[N - 1].p) return f(K[N - 1][n]); let i = 0; while (p > K[i + 1].p) i++;

@@ -12,6 +12,7 @@
 <div class="fala cartela" data-vidro="painel" data-de=".71" data-ate=".87"><h2>Um manequim com a sua altura.</h2><p>São 1,72 m. Troque paletó, camisa e calça e gire para ver todos os lados.</p></div>
 <div class="fala cartela" data-vidro="painel" data-de=".90" data-ate=".955"><h2>O punho também conta.</h2><p>Relógio e abotoaduras entram no look.</p></div>
 <div class="fala fim" data-de=".97" data-ate="1"><p class="frase">O que você veste hoje?</p><button class="entrar cheio">Abrir o closet</button></div>
+<footer class="fala credito" data-de=".97" data-ate="1"><script src="js/assinatura.js"></script></footer>
 <button id="pular" class="entrar barra" data-vidro="barra" data-de="0" data-ate=".97">Abrir o closet</button></main>
 <nav id="vistas" class="barra" data-vidro="barra" aria-label="Aproximar"><button data-v="closet" aria-pressed="false">Closet</button><button data-v="corpo" aria-pressed="true">Corpo</button><button data-v="gola" aria-pressed="false">Gola</button><button data-v="pulso" aria-pressed="false">Pulso</button><button data-v="tecido" aria-pressed="false">Tecido</button><button data-v="sapato" aria-pressed="false">Sapato</button></nav>
 <section id="bandeja" data-vidro="painel" aria-label="Suas peças"><div id="modo" role="group" aria-label="Quais peças do costume vestir"></div><div id="cartoes"></div></section>
@@ -20,6 +21,7 @@
 <button id="abreFicha" class="barra" data-vidro="barra" aria-expanded="false" aria-controls="ficha">Seu look</button>
 <aside id="ficha" data-vidro="painel" aria-label="Seu look"><h1 id="ocasiao"></h1><div id="formal"><span id="medidor" role="img"></span><span id="grau"></span></div><ul id="pecas"></ul><p id="nota"></p>
 <form id="pedir"><label for="texto">Para qual ocasião?</label><div><input id="texto" maxlength="80" placeholder="Casamento de dia" autocomplete="off"><button>Sugerir</button></div></form>
-<button id="salvar">Salvar look</button></aside>
+<button id="salvar">Salvar look</button><footer class="creditoFicha"><script src="js/assinatura.js"></script></footer></aside>
+<footer id="rodape"><script src="js/assinatura.js"></script></footer>
 <dialog id="caixa" data-vidro="folha" aria-labelledby="tcaixa"><form id="fsalvar"><h2 id="tcaixa">Salvar look</h2><label for="nome">Nome</label><input id="nome" maxlength="60" required autocomplete="off"><label for="quando">Ocasião</label><input id="quando" maxlength="80" autocomplete="off"><p id="erro" role="alert"></p><div class="acoes"><button type="button" id="cancela">Cancelar</button><button id="confirma">Salvar</button></div></form></dialog>
 <p id="aviso" role="status">Preparando o armário…</p><script type="module" src="js/app.js"></script></body></html>
